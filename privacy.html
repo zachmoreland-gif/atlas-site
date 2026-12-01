@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Consent-gated tracking. No third-party script or pixel loads until the visitor accepts. -->
+<!-- Google Ads tag with Consent Mode v2. Ad cookies stay off until the visitor accepts; until then Google gets only cookieless, anonymous signals. Vercel analytics and YouTube thumbnails still load only after Accept. -->
 <script>
 (function(){
   var KEY='avs-consent';
@@ -9,22 +9,31 @@
     get:function(){try{return localStorage.getItem(KEY)}catch(e){return null}},
     set:function(v){try{localStorage.setItem(KEY,v)}catch(e){}}
   };
+  var ok=window.avsConsent.get()==='granted';
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments)};
+  gtag('consent','default',{
+    ad_storage:ok?'granted':'denied',
+    ad_user_data:ok?'granted':'denied',
+    ad_personalization:'denied',
+    analytics_storage:ok?'granted':'denied'
+  });
+  gtag('set','ads_data_redaction',true);
+  gtag('js',new Date());
+  gtag('config','AW-18338740135');
+  var g=document.createElement('script');
+  g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=AW-18338740135';
+  document.head.appendChild(g);
   window.avsLoadTracking=function(){
     if(window.__avsTracking){return} window.__avsTracking=true;
-    var g=document.createElement('script');
-    g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=AW-18338740135';
-    document.head.appendChild(g);
-    window.dataLayer=window.dataLayer||[];
-    window.gtag=function(){dataLayer.push(arguments)};
-    gtag('js',new Date());
-    gtag('config','AW-18338740135');
+    gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',analytics_storage:'granted'});
     var v=document.createElement('script');
     v.defer=true; v.src='/_vercel/insights/script.js';
     document.head.appendChild(v);
     var t=document.querySelectorAll('.lite[data-thumb]');
     for(var i=0;i<t.length;i++){t[i].style.backgroundImage='url('+t[i].getAttribute('data-thumb')+')';}
   };
-  if(window.avsConsent.get()==='granted'){
+  if(ok){
     if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',window.avsLoadTracking);}
     else{window.avsLoadTracking();}
   }
@@ -106,8 +115,8 @@
   <p><strong>We do not sell your personal information.</strong> We share information only with trusted service providers who help us operate, such as our website host, our client-portal and authentication provider, and our email provider, and only as needed to provide their service. We may also disclose information if required by law or to protect our rights, property, or safety.</p>
 
   <h2>Cookies and analytics</h2>
-  <p><strong>Nothing third-party loads until you say yes.</strong> When you first visit, a notice asks whether to allow measurement. Until you choose Accept, this site loads no analytics, no advertising tags, and no third-party scripts or pixels of any kind. If you choose Decline, none of it ever loads.</p>
-  <p>If you accept, we load two things: Google Ads conversion measurement, which tells us which ads brought someone to the site, and privacy-friendly site analytics for aggregate page counts. Your choice is remembered in your browser, and you can change it any time: click <strong>Cookie settings</strong> at the bottom of any page and the notice comes back. We do not sell your data and we do not use it for third-party advertising beyond measuring our own ads.</p>
+  <p><strong>No advertising cookies are set unless you say yes.</strong> When you first visit, a notice asks whether to allow measurement. This site uses Google Ads conversion measurement with Google Consent Mode. Before you choose, or if you choose Decline, the Google tag runs with advertising and analytics storage turned off: it sets no cookies and sends Google only limited, cookieless signals (such as that a page was viewed or a form was submitted), which Google uses to estimate how many of our ads led to inquiries. It is not used to build a profile of you or to personalize ads.</p>
+  <p>If you choose Accept, Google Ads may also use cookies to measure which of our ads brought you to the site, and we load privacy-friendly site analytics for aggregate page counts. Your choice is remembered in your browser, and you can change it any time: click <strong>Cookie settings</strong> at the bottom of any page and the notice comes back. We do not sell your data and we do not use it for third-party advertising beyond measuring our own ads.</p>
 
   <h2>Data retention and security</h2>
   <p>We keep personal information only as long as needed for the purposes above or as required by law, and we use reasonable safeguards to protect it. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.</p>
@@ -140,7 +149,7 @@
 </div></footer>
 <div id="avs-cookie" hidden role="region" aria-label="Cookie notice">
   <div class="cc-in">
-    <p>We use Google Ads measurement and site analytics to see which ads bring people here. <b>Nothing loads until you choose.</b> Read our <a href="/privacy.html">Privacy Policy</a>.</p>
+    <p>We use Google Ads measurement and site analytics to see which ads bring people here. <b>No ad cookies are set unless you accept.</b> Read our <a href="/privacy.html">Privacy Policy</a>.</p>
     <div class="cc-btns">
       <button type="button" class="cc-b cc-no" id="cc-no">Decline</button>
       <button type="button" class="cc-b cc-yes" id="cc-yes">Accept</button>
@@ -151,7 +160,7 @@
 (function(){
   var el=document.getElementById('avs-cookie'); if(!el||!window.avsConsent){return}
   if(!window.avsConsent.get()){el.hidden=false;}
-  function choose(v){window.avsConsent.set(v);el.hidden=true;if(v==='granted'){window.avsLoadTracking();}}
+  function choose(v){window.avsConsent.set(v);el.hidden=true;if(v==='granted'){window.avsLoadTracking();}else if(window.gtag){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',analytics_storage:'denied'});}}
   document.getElementById('cc-yes').addEventListener('click',function(){choose('granted')});
   document.getElementById('cc-no').addEventListener('click',function(){choose('denied')});
   var links=document.querySelectorAll('.cc-reopen');
