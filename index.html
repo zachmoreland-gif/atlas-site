@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Consent-gated tracking. No third-party script or pixel loads until the visitor accepts. -->
+<!-- Google Ads tag with Consent Mode v2. Ad cookies stay off until the visitor accepts; until then Google gets only cookieless, anonymous signals. Vercel analytics and YouTube thumbnails still load only after Accept. -->
 <script>
 (function(){
   var KEY='avs-consent';
@@ -9,22 +9,31 @@
     get:function(){try{return localStorage.getItem(KEY)}catch(e){return null}},
     set:function(v){try{localStorage.setItem(KEY,v)}catch(e){}}
   };
+  var ok=window.avsConsent.get()==='granted';
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments)};
+  gtag('consent','default',{
+    ad_storage:ok?'granted':'denied',
+    ad_user_data:ok?'granted':'denied',
+    ad_personalization:'denied',
+    analytics_storage:ok?'granted':'denied'
+  });
+  gtag('set','ads_data_redaction',true);
+  gtag('js',new Date());
+  gtag('config','AW-18338740135');
+  var g=document.createElement('script');
+  g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=AW-18338740135';
+  document.head.appendChild(g);
   window.avsLoadTracking=function(){
     if(window.__avsTracking){return} window.__avsTracking=true;
-    var g=document.createElement('script');
-    g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=AW-18338740135';
-    document.head.appendChild(g);
-    window.dataLayer=window.dataLayer||[];
-    window.gtag=function(){dataLayer.push(arguments)};
-    gtag('js',new Date());
-    gtag('config','AW-18338740135');
+    gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',analytics_storage:'granted'});
     var v=document.createElement('script');
     v.defer=true; v.src='/_vercel/insights/script.js';
     document.head.appendChild(v);
     var t=document.querySelectorAll('.lite[data-thumb]');
     for(var i=0;i<t.length;i++){t[i].style.backgroundImage='url('+t[i].getAttribute('data-thumb')+')';}
   };
-  if(window.avsConsent.get()==='granted'){
+  if(ok){
     if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',window.avsLoadTracking);}
     else{window.avsLoadTracking();}
   }
@@ -938,7 +947,7 @@
 <script>document.querySelectorAll(".vid .lite").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-id");b.parentElement.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1" title="video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';});});</script>
 <div id="avs-cookie" hidden role="region" aria-label="Cookie notice">
   <div class="cc-in">
-    <p>We use Google Ads measurement and site analytics to see which ads bring people here. <b>Nothing loads until you choose.</b> Read our <a href="/privacy.html">Privacy Policy</a>.</p>
+    <p>We use Google Ads measurement and site analytics to see which ads bring people here. <b>No ad cookies are set unless you accept.</b> Read our <a href="/privacy.html">Privacy Policy</a>.</p>
     <div class="cc-btns">
       <button type="button" class="cc-b cc-no" id="cc-no">Decline</button>
       <button type="button" class="cc-b cc-yes" id="cc-yes">Accept</button>
@@ -949,7 +958,7 @@
 (function(){
   var el=document.getElementById('avs-cookie'); if(!el||!window.avsConsent){return}
   if(!window.avsConsent.get()){el.hidden=false;}
-  function choose(v){window.avsConsent.set(v);el.hidden=true;if(v==='granted'){window.avsLoadTracking();}}
+  function choose(v){window.avsConsent.set(v);el.hidden=true;if(v==='granted'){window.avsLoadTracking();}else if(window.gtag){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',analytics_storage:'denied'});}}
   document.getElementById('cc-yes').addEventListener('click',function(){choose('granted')});
   document.getElementById('cc-no').addEventListener('click',function(){choose('denied')});
   var links=document.querySelectorAll('.cc-reopen');
