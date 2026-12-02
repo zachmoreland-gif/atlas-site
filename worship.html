@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Ads tag with Consent Mode v2. US visitors: measurement is on by default and anyone can opt out from the notice or "Cookie settings" (choice is remembered). EEA/UK/Swiss visitors stay opt-in: storage is denied until they click OK. Ad personalization is always off. -->
+<!-- Google Ads tag with Consent Mode v2. Visitors outside the EEA/UK/Switzerland: measurement is on by default and anyone can opt out from the notice or "Cookie settings" (choice is remembered). EEA/UK/Swiss visitors stay opt-in: Google storage, site analytics and video thumbnails stay off until they click Accept (detected by Google's region setting and, for our own scripts, the device time zone). Ad personalization is always off. Ad personalization is always off. -->
 <script>
 (function(){
   var KEY='avs-consent';
@@ -10,7 +10,10 @@
     set:function(v){try{localStorage.setItem(KEY,v)}catch(e){}}
   };
   var choice=window.avsConsent.get();
-  var off=choice==='denied';
+  // Opt-in visitors (EEA/UK/CH) by device time zone; Google also applies its own region rule below.
+  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  window.avsOptIn=/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(tz);
+  var off=choice==='denied'||(window.avsOptIn&&choice!=='granted');
   window.dataLayer=window.dataLayer||[];
   window.gtag=function(){dataLayer.push(arguments)};
   gtag('consent','default',{
@@ -35,7 +38,10 @@
   // Phone click conversion: any tap on a tel: link
   document.addEventListener('click',function(e){
     var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
-    if(a){gtag('event','conversion',{'send_to':'AW-18338740135/muQmCJPBrcMdEKfvy6hE','value':1.0,'currency':'USD'});}
+    if(!a){return}
+    // Count one phone click per visit, not every repeated tap
+    try{if(sessionStorage.getItem('avs-tel')){return} sessionStorage.setItem('avs-tel','1')}catch(err){}
+    gtag('event','conversion',{'send_to':'AW-18338740135/muQmCJPBrcMdEKfvy6hE','value':1.0,'currency':'USD'});
   },true);
   window.avsLoadTracking=function(){
     if(window.avsConsent.get()==='granted'){
@@ -554,6 +560,7 @@
 <script>
 (function(){
   var el=document.getElementById('avs-cookie'); if(!el||!window.avsConsent){return}
+  if(window.avsOptIn){document.getElementById('cc-yes').textContent='Accept';document.getElementById('cc-no').textContent='Decline';}
   if(!window.avsConsent.get()){el.hidden=false;}
   function choose(v){window.avsConsent.set(v);el.hidden=true;if(v==='granted'){window.avsLoadTracking();}else if(window.gtag){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',analytics_storage:'denied'});}}
   document.getElementById('cc-yes').addEventListener('click',function(){choose('granted')});
