@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Ads tag with Consent Mode v2. Ad cookies stay off until the visitor accepts; until then Google gets only cookieless, anonymous signals. Vercel analytics and YouTube thumbnails still load only after Accept. -->
+<!-- Google Ads tag with Consent Mode v2. US visitors: measurement is on by default and anyone can opt out from the notice or "Cookie settings" (choice is remembered). EEA/UK/Swiss visitors stay opt-in: storage is denied until they click OK. Ad personalization is always off. -->
 <script>
 (function(){
   var KEY='avs-consent';
@@ -9,14 +9,22 @@
     get:function(){try{return localStorage.getItem(KEY)}catch(e){return null}},
     set:function(v){try{localStorage.setItem(KEY,v)}catch(e){}}
   };
-  var ok=window.avsConsent.get()==='granted';
+  var choice=window.avsConsent.get();
+  var off=choice==='denied';
   window.dataLayer=window.dataLayer||[];
   window.gtag=function(){dataLayer.push(arguments)};
   gtag('consent','default',{
-    ad_storage:ok?'granted':'denied',
-    ad_user_data:ok?'granted':'denied',
+    ad_storage:'denied',
+    ad_user_data:'denied',
     ad_personalization:'denied',
-    analytics_storage:ok?'granted':'denied'
+    analytics_storage:'denied',
+    region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
+  });
+  gtag('consent','default',{
+    ad_storage:off?'denied':'granted',
+    ad_user_data:off?'denied':'granted',
+    ad_personalization:'denied',
+    analytics_storage:off?'denied':'granted'
   });
   gtag('set','ads_data_redaction',true);
   gtag('js',new Date());
@@ -24,16 +32,23 @@
   var g=document.createElement('script');
   g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=AW-18338740135';
   document.head.appendChild(g);
+  // Phone click conversion: any tap on a tel: link
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
+    if(a){gtag('event','conversion',{'send_to':'AW-18338740135/muQmCJPBrcMdEKfvy6hE','value':1.0,'currency':'USD'});}
+  },true);
   window.avsLoadTracking=function(){
+    if(window.avsConsent.get()==='granted'){
+      gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',analytics_storage:'granted'});
+    }
     if(window.__avsTracking){return} window.__avsTracking=true;
-    gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',analytics_storage:'granted'});
     var v=document.createElement('script');
     v.defer=true; v.src='/_vercel/insights/script.js';
     document.head.appendChild(v);
     var t=document.querySelectorAll('.lite[data-thumb]');
     for(var i=0;i<t.length;i++){t[i].style.backgroundImage='url('+t[i].getAttribute('data-thumb')+')';}
   };
-  if(ok){
+  if(!off){
     if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',window.avsLoadTracking);}
     else{window.avsLoadTracking();}
   }
@@ -534,10 +549,10 @@
 
 <div id="avs-cookie" hidden role="region" aria-label="Cookie notice">
   <div class="cc-in">
-    <p>We use Google Ads measurement and site analytics to see which ads bring people here. <b>No ad cookies are set unless you accept.</b> Read our <a href="/privacy.html">Privacy Policy</a>.</p>
+    <p>We use Google Ads measurement and site analytics, including cookies, to see which ads bring people here. We never use it to show you ads. You can opt out any time. Read our <a href="/privacy.html">Privacy Policy</a>.</p>
     <div class="cc-btns">
-      <button type="button" class="cc-b cc-no" id="cc-no">Decline</button>
-      <button type="button" class="cc-b cc-yes" id="cc-yes">Accept</button>
+      <button type="button" class="cc-b cc-no" id="cc-no">Opt out</button>
+      <button type="button" class="cc-b cc-yes" id="cc-yes">OK</button>
     </div>
   </div>
 </div>
