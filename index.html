@@ -882,7 +882,7 @@
       </div>
       <form class="cta-form" action="https://formsubmit.co/support@atlasvisionsystems.com" method="POST">
         <input type="hidden" name="_subject" value="New walkthrough request from atlasvisionsystems.com">
-        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_captcha" value="true">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://www.atlasvisionsystems.com/?sent=1#contact">
         <input type="text" name="contact_ref" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -930,6 +930,7 @@
     document.getElementById('contact').scrollIntoView();
   }
 
+  window.__avsFormStart = Date.now();
   // Primary path: submit to our own /api/contact (Resend).
   // If it fails for any reason, fall back to native FormSubmit POST.
   document.querySelector('.cta-form').addEventListener('submit', async function (e) {
@@ -940,6 +941,7 @@
     btn.textContent = 'Sending…';
     var data = Object.fromEntries(new FormData(form).entries());
     data.js_token = 'avs-human-2026';
+    data.elapsed_ms = Date.now() - (window.__avsFormStart || Date.now());
     try {
       var r = await fetch('/api/contact', {
         method: 'POST',
@@ -947,7 +949,8 @@
         body: JSON.stringify(data)
       });
       if (!r.ok) throw new Error('api failed');
-      avsReportConversion();
+      var j = await r.json().catch(function(){ return {}; });
+      if (j.lead !== false) avsReportConversion();
       form.style.display = 'none';
       var msg = document.getElementById('sent-msg');
       msg.style.display = 'block';
