@@ -50,12 +50,34 @@ function tooMany(key, max) {
   return false;
 }
 
+// Spam scoring. Likely spam is still emailed (subject tagged) so a real lead is
+// never lost, but it gets no auto-reply and the page does not report it to
+// Google Ads as a conversion, which keeps bidding data clean.
+const SPAM_PHONES = ['7162140133']; // repeat "New York Savings" bot
+const SPAM_EMAIL_RE = /(@team\.[a-z0-9-]+\.co$|@zenvobird\.com$|@hiberchat\.com$)/i;
+const PITCH_RE = /\b(seo|backlinks?|search rankings?|web ?design|website (design|redesign)|marketing (services|agency)|digital marketing|lead generation|more leads|funding|business loans?|line of credit|working capital|savings program|merchant (services|processing)|crypto|ai[- ]powered|chat ?bot|what if you could|guest post|virtual assistants?|outsourc\w*|appointment setting|book more (calls|meetings)|family office|unsubscribe|free trial|try it free|special offer)\b/i;
+const URL_RE = /(https?:\/\/|www\.)/i;
+
+function spamScore({ email, phone, property, message, elapsed_ms }) {
+  const reasons = [];
+  let score = 0;
+  const digits = String(phone || '').replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  if (SPAM_PHONES.includes(digits)) { score += 3; reasons.push('known spam phone'); }
+  if (SPAM_EMAIL_RE.test(String(email || '').trim())) { score += 3; reasons.push('known spam sender'); }
+  if (PITCH_RE.test(String(message || ''))) { score += 2; reasons.push('sales pitch wording'); }
+  if (PITCH_RE.test(String(property || ''))) { score += 1; reasons.push('pitch in company field'); }
+  if (URL_RE.test(String(message || ''))) { score += 1; reasons.push('link in message'); }
+  const ms = Number(elapsed_ms);
+  if (Number.isFinite(ms) && ms >= 0 && ms < 3000) { score += 2; reasons.push('form filled in under 3s'); }
+  return { spam: score >= 2, score, reasons };
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { name, email, phone, property, message, company, contact_ref, js_token } = req.body || {};
+  const { name, email, phone, property, message, company, contact_ref, js_token, elapsed_ms } = req.body || {};
 
   const ip = String(
     req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || ''
@@ -83,12 +105,17 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Name and email are required.' });
   }
 
+  const verdict = spamScore({ email, phone, property, message, elapsed_ms });
+  if (verdict.spam) console.log('Likely spam:', verdict.score, verdict.reasons.join(', '));
+
   // Lead notification to Atlas
   const notify = await sendEmail({
     from: FROM,
     to: [NOTIFY_TO],
     reply_to: String(email),
-    subject: 'New walkthrough request from atlasvisionsystems.com',
+    subject:
+      (verdict.spam ? '[Likely spam] ' : '') +
+      'New walkthrough request from atlasvisionsystems.com',
     html:
       `<div style="font-family:Arial,sans-serif;color:#1b2733">` +
       `<h2 style="margin:0 0 12px">New walkthrough request</h2>` +
@@ -99,6 +126,7 @@ export default async function handler(req, res) {
       row('Phone', phone) +
       row('Property / company', property) +
       row('Message', message) +
+      (verdict.spam ? row('Spam check', verdict.reasons.join(', ')) : '') +
       `</table></div>`,
   });
 
@@ -106,6 +134,10 @@ export default async function handler(req, res) {
     const detail = await notify.text().catch(() => '');
     console.error('Resend notify failed:', notify.status, detail);
     return res.status(502).json({ error: 'Email send failed' });
+  }
+
+  if (verdict.spam) {
+    return res.status(200).json({ ok: true, lead: false });
   }
 
   // Auto-reply to the lead - best effort, never fails the request.
@@ -128,5 +160,5 @@ export default async function handler(req, res) {
   }
 
   console.log('Lead sent:', String(email));
-  return res.status(200).json({ ok: true });
+  return res.status(200).json({ ok: true, lead: true });
 }
