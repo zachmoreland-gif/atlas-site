@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Ads tag with Consent Mode v2. US visitors: measurement is on by default and anyone can opt out from the notice or "Cookie settings" (choice is remembered). EEA/UK/Swiss visitors stay opt-in: storage is denied until they click OK. Ad personalization is always off. -->
+<!-- Consent-gated tracking. No third-party script or pixel loads until the visitor accepts. -->
 <script>
 (function(){
   var KEY='avs-consent';
@@ -9,46 +9,22 @@
     get:function(){try{return localStorage.getItem(KEY)}catch(e){return null}},
     set:function(v){try{localStorage.setItem(KEY,v)}catch(e){}}
   };
-  var choice=window.avsConsent.get();
-  var off=choice==='denied';
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){dataLayer.push(arguments)};
-  gtag('consent','default',{
-    ad_storage:'denied',
-    ad_user_data:'denied',
-    ad_personalization:'denied',
-    analytics_storage:'denied',
-    region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
-  });
-  gtag('consent','default',{
-    ad_storage:off?'denied':'granted',
-    ad_user_data:off?'denied':'granted',
-    ad_personalization:'denied',
-    analytics_storage:off?'denied':'granted'
-  });
-  gtag('set','ads_data_redaction',true);
-  gtag('js',new Date());
-  gtag('config','AW-18338740135');
-  var g=document.createElement('script');
-  g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=AW-18338740135';
-  document.head.appendChild(g);
-  // Phone click conversion: any tap on a tel: link
-  document.addEventListener('click',function(e){
-    var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
-    if(a){gtag('event','conversion',{'send_to':'AW-18338740135/muQmCJPBrcMdEKfvy6hE','value':1.0,'currency':'USD'});}
-  },true);
   window.avsLoadTracking=function(){
-    if(window.avsConsent.get()==='granted'){
-      gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',analytics_storage:'granted'});
-    }
     if(window.__avsTracking){return} window.__avsTracking=true;
+    var g=document.createElement('script');
+    g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=AW-18338740135';
+    document.head.appendChild(g);
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());
+    gtag('config','AW-18338740135');
     var v=document.createElement('script');
     v.defer=true; v.src='/_vercel/insights/script.js';
     document.head.appendChild(v);
     var t=document.querySelectorAll('.lite[data-thumb]');
     for(var i=0;i<t.length;i++){t[i].style.backgroundImage='url('+t[i].getAttribute('data-thumb')+')';}
   };
-  if(!off){
+  if(window.avsConsent.get()==='granted'){
     if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',window.avsLoadTracking);}
     else{window.avsLoadTracking();}
   }
@@ -349,8 +325,14 @@
  ]
 }
 </script>
+<style>
+.skip-link{position:absolute;left:-9999px;top:0;z-index:10000;background:#fff;color:#15375e;
+font-weight:800;padding:12px 20px;border:2px solid #1659a8;border-radius:0 0 8px 0;text-decoration:none}
+.skip-link:focus{left:0}
+</style>
 </head>
 <body id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <header>
   <div class="nav">
@@ -365,6 +347,7 @@
     </nav>
   </div>
 </header>
+<main id="main">
 
 <!-- HERO -->
 <section class="soft">
@@ -387,19 +370,19 @@
     </div>
     <div class="who-grid">
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="10" rx="2"/><path d="M15 9l5-2.5v11L15 15"/></svg></div><h3>Cameras that cover the whole campus</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="10" rx="2"/><path d="M15 9l5-2.5v11L15 15"/></svg></div><h3>Cameras that cover the whole campus</h3></div>
         <p>Worship spaces, lobbies, hallways, parking lots, and the perimeter, including PTZ cameras that read license plates in the dark. Footage stays on your own system, viewable by your staff from anywhere.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M9 16h6"/></svg></div><h3>Intercom visitor screening</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M9 16h6"/></svg></div><h3>Intercom visitor screening</h3></div>
         <p>See and talk to whoever is at the door before it unlocks. Staff can answer from the office or their phone, and every visitor interaction is recorded.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>Lockdown-ready door control</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>Lockdown-ready door control</h3></div>
         <p>Every access-controlled door can be locked at once by the people you authorize, from a phone or a panic-style trigger. Doors unlock on schedule for services and lock themselves after.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 9h.01M12 9h.01M16 9h.01M8 13h.01M12 13h.01M16 13h.01"/></svg></div><h3>PIN access for the school wing</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 9h.01M12 9h.01M16 9h.01M8 13h.01M12 13h.01M16 13h.01"/></svg></div><h3>PIN access for the school wing</h3></div>
         <p>Preschool and day-school parents get in with a PIN code, no cards to hand out and no app to install. Codes can change per family, per season, or the moment one needs to be shut off.</p>
       </div>
     </div>
@@ -415,7 +398,7 @@
     </div>
     <div class="who-card" style="max-width:860px">
       <img src="worship-install.webp" alt="UniFi cameras, door hubs, readers, and switches staged for a place-of-worship installation" loading="lazy" style="width:100%;border-radius:10px;margin-bottom:16px;display:block">
-      <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9.5 21v-5a2.5 2.5 0 015 0v5"/><path d="M12 4V1.5"/></svg></div><h3>A 60,000 sq ft place of worship with a school on campus</h3></div>
+      <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9.5 21v-5a2.5 2.5 0 015 0v5"/><path d="M12 4V1.5"/></svg></div><h3>A 60,000 sq ft place of worship with a school on campus</h3></div>
       <p>A Kansas City-area congregation replaced its aging access-control and camera systems with a single UniFi platform: 35 G6 cameras including PTZ coverage for parking, 10 access-controlled doors, intercom visitor screening at the public entrances, PIN entry so school parents get in without a card or app, and lockdown-capable door control, all managed from one dashboard.</p>
       <p style="margin-top:10px"><b>They needed eyes on the property fast. We worked through the weekend and had all 35 cameras up and recording in 48 hours, ready for Monday morning.</b> The door retrofit followed over the next few days.</p>
       <p style="margin-top:12px;font-size:13px;color:#8895a3">35 cameras &middot; 10 doors &middot; G6 + PTZ &middot; Intercom screening &middot; School PIN access &middot; Lockdown-ready &middot; UniFi Protect + Access</p>
@@ -432,19 +415,19 @@
     </div>
     <div class="who-grid">
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 7H9.5a2.5 2.5 0 000 5h5a2.5 2.5 0 010 5H6"/></svg></div><h3>No monthly subscriptions</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2v20M17 7H9.5a2.5 2.5 0 000 5h5a2.5 2.5 0 010 5H6"/></svg></div><h3>No monthly subscriptions</h3></div>
         <p>You own the hardware and the footage. No per-camera cloud fees, no license renewals, no bill that grows every year. That matters when a board answers to a congregation.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Grant-friendly pricing</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Grant-friendly pricing</h3></div>
         <p>Working from a nonprofit security grant? Hardware is provided at cost with no markup, so the grant buys coverage instead of margins. We can help scope the equipment list for your application.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></div><h3>Run by operators, not salesmen</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></div><h3>Run by operators, not salesmen</h3></div>
         <p>Atlas is run by people who manage buildings for a living. We install what we would put on our own properties, and we still answer the phone after the install.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 6V2M12 22v-4M6 12H2M22 12h-4M7 7L4 4M20 20l-3-3M7 17l-3 3M20 4l-3 3"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Alerts go to your people</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6V2M12 22v-4M6 12H2M22 12h-4M7 7L4 4M20 20l-3-3M7 17l-3 3M20 4l-3 3"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Alerts go to your people</h3></div>
       <p>Motion, door, and sensor alerts notify the admins your congregation chooses, on their phones, in seconds. Your team stays in control of the response.</p>
       </div>
     </div>
@@ -463,7 +446,7 @@
       </div>
       <form class="cta-form" action="https://formsubmit.co/support@atlasvisionsystems.com" method="POST">
         <input type="hidden" name="_subject" value="New walkthrough request from atlasvisionsystems.com">
-        <input type="hidden" name="_captcha" value="true">
+        <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://www.atlasvisionsystems.com/worship.html?sent=1#contact">
         <input type="hidden" name="source" value="worship-page">
@@ -484,6 +467,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -513,7 +497,6 @@
     document.getElementById('contact').scrollIntoView();
   }
 
-  window.__avsFormStart = Date.now();
   // Primary path: submit to our own /api/contact (Resend).
   // If it fails for any reason, fall back to native FormSubmit POST.
   document.querySelector('.cta-form').addEventListener('submit', async function (e) {
@@ -524,7 +507,6 @@
     btn.textContent = 'Sending…';
     var data = Object.fromEntries(new FormData(form).entries());
     data.js_token = 'avs-human-2026';
-    data.elapsed_ms = Date.now() - (window.__avsFormStart || Date.now());
     try {
       var r = await fetch('/api/contact', {
         method: 'POST',
@@ -532,8 +514,7 @@
         body: JSON.stringify(data)
       });
       if (!r.ok) throw new Error('api failed');
-      var j = await r.json().catch(function(){ return {}; });
-      if (j.lead !== false) avsReportConversion();
+      avsReportConversion();
       form.style.display = 'none';
       var msg = document.getElementById('sent-msg');
       msg.style.display = 'block';
@@ -545,12 +526,12 @@
   });
 </script>
 
-<div id="avs-cookie" hidden role="region" aria-label="Cookie notice">
+<div id="avs-cookie" hidden role="region" aria-live="polite" aria-label="Cookie notice">
   <div class="cc-in">
-    <p>We use Google Ads measurement and site analytics, including cookies, to see which ads bring people here. We never use it to show you ads. You can opt out any time. Read our <a href="/privacy.html">Privacy Policy</a>.</p>
+    <p>We use Google Ads measurement and site analytics to see which ads bring people here. <b>Nothing loads until you choose.</b> Read our <a href="/privacy.html">Privacy Policy</a>.</p>
     <div class="cc-btns">
-      <button type="button" class="cc-b cc-no" id="cc-no">Opt out</button>
-      <button type="button" class="cc-b cc-yes" id="cc-yes">OK</button>
+      <button type="button" class="cc-b cc-no" id="cc-no">Decline</button>
+      <button type="button" class="cc-b cc-yes" id="cc-yes">Accept</button>
     </div>
   </div>
 </div>
@@ -558,7 +539,7 @@
 (function(){
   var el=document.getElementById('avs-cookie'); if(!el||!window.avsConsent){return}
   if(!window.avsConsent.get()){el.hidden=false;}
-  function choose(v){window.avsConsent.set(v);el.hidden=true;if(v==='granted'){window.avsLoadTracking();}else if(window.gtag){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',analytics_storage:'denied'});}}
+  function choose(v){window.avsConsent.set(v);el.hidden=true;if(v==='granted'){window.avsLoadTracking();}}
   document.getElementById('cc-yes').addEventListener('click',function(){choose('granted')});
   document.getElementById('cc-no').addEventListener('click',function(){choose('denied')});
   var links=document.querySelectorAll('.cc-reopen');

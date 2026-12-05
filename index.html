@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Ads tag with Consent Mode v2. US visitors: measurement is on by default and anyone can opt out from the notice or "Cookie settings" (choice is remembered). EEA/UK/Swiss visitors stay opt-in: storage is denied until they click OK. Ad personalization is always off. -->
+<!-- Consent-gated tracking. No third-party script or pixel loads until the visitor accepts. -->
 <script>
 (function(){
   var KEY='avs-consent';
@@ -9,46 +9,22 @@
     get:function(){try{return localStorage.getItem(KEY)}catch(e){return null}},
     set:function(v){try{localStorage.setItem(KEY,v)}catch(e){}}
   };
-  var choice=window.avsConsent.get();
-  var off=choice==='denied';
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){dataLayer.push(arguments)};
-  gtag('consent','default',{
-    ad_storage:'denied',
-    ad_user_data:'denied',
-    ad_personalization:'denied',
-    analytics_storage:'denied',
-    region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
-  });
-  gtag('consent','default',{
-    ad_storage:off?'denied':'granted',
-    ad_user_data:off?'denied':'granted',
-    ad_personalization:'denied',
-    analytics_storage:off?'denied':'granted'
-  });
-  gtag('set','ads_data_redaction',true);
-  gtag('js',new Date());
-  gtag('config','AW-18338740135');
-  var g=document.createElement('script');
-  g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=AW-18338740135';
-  document.head.appendChild(g);
-  // Phone click conversion: any tap on a tel: link
-  document.addEventListener('click',function(e){
-    var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
-    if(a){gtag('event','conversion',{'send_to':'AW-18338740135/muQmCJPBrcMdEKfvy6hE','value':1.0,'currency':'USD'});}
-  },true);
   window.avsLoadTracking=function(){
-    if(window.avsConsent.get()==='granted'){
-      gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',analytics_storage:'granted'});
-    }
     if(window.__avsTracking){return} window.__avsTracking=true;
+    var g=document.createElement('script');
+    g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=AW-18338740135';
+    document.head.appendChild(g);
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());
+    gtag('config','AW-18338740135');
     var v=document.createElement('script');
     v.defer=true; v.src='/_vercel/insights/script.js';
     document.head.appendChild(v);
     var t=document.querySelectorAll('.lite[data-thumb]');
     for(var i=0;i<t.length;i++){t[i].style.backgroundImage='url('+t[i].getAttribute('data-thumb')+')';}
   };
-  if(!off){
+  if(window.avsConsent.get()==='granted'){
     if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',window.avsLoadTracking);}
     else{window.avsLoadTracking();}
   }
@@ -445,8 +421,14 @@
  ]
 }
 </script>
+<style>
+.skip-link{position:absolute;left:-9999px;top:0;z-index:10000;background:#fff;color:#15375e;
+font-weight:800;padding:12px 20px;border:2px solid #1659a8;border-radius:0 0 8px 0;text-decoration:none}
+.skip-link:focus{left:0}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <header>
   <div class="nav">
@@ -462,6 +444,7 @@
     </nav>
   </div>
 </header>
+<main id="main">
 
 <a id="top"></a>
 <section class="hero">
@@ -648,19 +631,19 @@
     </div>
     <div class="who-grid">
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21V8l7-4 7 4v13"/><path d="M9 21v-5h4v5"/><path d="M9 11h.01M14 11h.01"/></svg></div><h3>Multifamily &amp; Condo</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 21V8l7-4 7 4v13"/><path d="M9 21v-5h4v5"/><path d="M9 11h.01M14 11h.01"/></svg></div><h3>Multifamily &amp; Condo</h3></div>
         <p>Apartments, condos, and HOAs: secured entrances and pool gates, resident EV charging, package and dumpster monitoring, leak and vape detection, and amenity-area cameras, with resident-friendly access by phone or fob. <a href="/apartments.html" style="font-weight:700">See apartment &amp; multifamily security &rsaquo;</a></p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M8 11h2M8 15h2M14 7h2M14 11h2M14 15h2"/></svg></div><h3>Commercial &amp; Office</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M8 11h2M8 15h2M14 7h2M14 11h2M14 15h2"/></svg></div><h3>Commercial &amp; Office</h3></div>
         <p>Offices, retail, and mixed-use: building access, parking and perimeter cameras, low-cost phone systems, and reliable managed networking, all on one platform you actually own.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9.5 21v-5a2.5 2.5 0 015 0v5"/><path d="M12 4V1.5"/></svg></div><h3>Places of Worship &amp; Schools</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9.5 21v-5a2.5 2.5 0 015 0v5"/><path d="M12 4V1.5"/></svg></div><h3>Places of Worship &amp; Schools</h3></div>
         <p>Congregations of any faith, and the schools they run: secured entrances with intercom visitor screening, PIN access for the school wing so parents get in without a card or app, coverage for worship spaces, parking, and the perimeter, and lockdown-ready door control. <b>Working from a security grant?</b> Hardware is provided at cost with no markup, no per-camera licensing, and no monthly subscriptions, so your grant buys coverage, not fees. <a href="/worship.html" style="font-weight:700">See security for places of worship &rsaquo;</a></p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></div><h3>Homeowners &amp; Families</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></div><h3>Homeowners &amp; Families</h3></div>
         <p>Your home, watched from your phone: a video doorbell with <b>no monthly fee to unlock features</b>, exterior and WiFi cameras, and enterprise WiFi that beats the box from your internet company, plus remote help keeping an eye on aging parents.</p>
       </div>
     </div>
@@ -676,14 +659,14 @@
     </div>
     <div class="who-card" style="max-width:860px;margin-bottom:18px">
       <img src="worship-install.webp" alt="UniFi cameras, door hubs, readers, and switches staged for a place-of-worship installation" loading="lazy" style="width:100%;border-radius:10px;margin-bottom:16px;display:block">
-      <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9.5 21v-5a2.5 2.5 0 015 0v5"/><path d="M12 4V1.5"/></svg></div><h3>35 cameras. 10 doors. One platform for a 60,000 sq ft place of worship</h3></div>
+      <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9.5 21v-5a2.5 2.5 0 015 0v5"/><path d="M12 4V1.5"/></svg></div><h3>35 cameras. 10 doors. One platform for a 60,000 sq ft place of worship</h3></div>
       <p>A Kansas City-area congregation with a school on campus replaced its aging access-control and camera systems with a single UniFi platform: 35 G6 cameras including PTZ coverage for parking, 10 access-controlled doors, intercom visitor screening at the public entrances, PIN entry so school parents get in without a card or app, and lockdown-capable door control, all managed from one dashboard. Pictured above: every camera, hub, reader, and switch staged for install day.</p>
       <p style="margin-top:10px"><b>They needed eyes on the property fast. We worked through the weekend and had all 35 cameras up and recording in 48 hours, ready for Monday morning.</b> The door retrofit followed over the next few days.</p>
       <p style="margin-top:12px;font-size:13px;color:#8895a3">35 cameras · 10 doors · G6 + PTZ · Intercom screening · School PIN access · Lockdown-ready · UniFi Protect + Access</p>
     </div>
     <div class="who-card" style="max-width:860px;margin-bottom:18px">
       <img src="gas-dumpster.webp" alt="Night view from a 4K UniFi camera covering a convenience store dumpster enclosure" loading="lazy" style="width:100%;border-radius:10px;margin-bottom:16px;display:block">
-      <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l1.6-5h14.8L21 9"/><path d="M4.5 9v11h15V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></div><h3>31 cameras down to 25, with 165 days of recording, at a Kansas City gas station</h3></div>
+      <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 9l1.6-5h14.8L21 9"/><path d="M4.5 9v11h15V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></div><h3>31 cameras down to 25, with 165 days of recording, at a Kansas City gas station</h3></div>
       <p>The store was running 31 low-resolution cameras at 1 to 1.7 Mbps, too low to make out a face or a plate. The old system compensated for bad image quality by adding more cameras: three covered the counter from nearly the same angle, and the aisle views overlapped heavily. We replaced it with 25 UniFi cameras, mostly 4K, including an AI Multi Sensor dual-lens unit over the checkout. Higher resolution means each camera covers more ground with usable detail, so the redundant views came out without losing an inch of coverage. Fewer cameras to maintain, clearer video everywhere.</p>
       <p style="margin-top:10px">The new recorder holds about <b>165 days of footage</b>, more than five months, against the 30 days most systems keep. When a dispute or an insurance claim surfaces weeks later, the video is still there. Built-in AI search finds it fast: search by description like "red shirt" or "white pickup", or by photo, and follow one person across every camera. A drive-off that used to take hours to track down takes minutes.</p>
       <p style="margin-top:10px"><b>Outsiders were dumping trash in the store's dumpster and running up overage charges. We put a camera on it paired with an AI talk-down horn, so anyone walking up gets a loud warning before the lid opens.</b> Most leave. Anyone who doesn't is on 4K video. A cooler temperature sensor rounds it out: if the cooler starts warming, the owner gets a phone alert in time to save the inventory.</p>
@@ -692,7 +675,7 @@
       <p style="margin-top:12px;font-size:13px;color:#8895a3">25 cameras · 4K + AI Multi Sensor · NVR G2 Pro, 48 TB · 165 days retention · AI talk-down horn · Cooler temp sensor · 3 live-view displays · Existing cable reused · No monthly fees</p>
     </div>
     <div class="who-card" style="max-width:860px">
-      <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 15c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M2 19c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M7 12V5.5A2.5 2.5 0 0 1 9.5 3h0A2.5 2.5 0 0 1 12 5.5V12"/><path d="M7 8h5"/></svg></div><h3>After-hours pool problems, solved for a regional multifamily operator</h3></div>
+      <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M2 15c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M2 19c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M7 12V5.5A2.5 2.5 0 0 1 9.5 3h0A2.5 2.5 0 0 1 12 5.5V12"/><path d="M7 8h5"/></svg></div><h3>After-hours pool problems, solved for a regional multifamily operator</h3></div>
       <p>Maintenance was driving out every night to chain the pool gates, and security still got called when people hopped the fence after hours. We put the gates on UniFi Access with an automatic lock/unlock schedule, then added AI cameras watching the water and a loudspeaker that warns off after-hours swimmers automatically. No guard visit needed.</p>
       <p style="margin-top:10px"><b>The result: nearly two years without an after-hours pool incident, and the setup has been rolled out to 7 pools across the portfolio.</b> No nightly lock-up runs, no security callouts, no keys to chase.</p>
       <p style="margin-top:12px;font-size:13px;color:#8895a3">UniFi Access · AI cameras · Talk-down speaker · Scheduled locking · Kansas City metro</p>
@@ -724,7 +707,7 @@
     </div>
     <div class="who-card" style="max-width:860px;margin:26px auto 0">
       <img src="home-wifi7.webp" alt="UniFi Express 7 mesh Wi-Fi 7 system, three-pack, for whole-home coverage" loading="lazy" style="width:100%;border-radius:10px;margin-bottom:16px;display:block">
-      <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2.5 8.7a15.5 15.5 0 0 1 19 0"/><path d="M5.6 12.2a10.7 10.7 0 0 1 12.8 0"/><path d="M8.7 15.7a6 6 0 0 1 6.6 0"/><circle cx="12" cy="19.2" r="1.1"/></svg></div><h3>Whole-home Wi-Fi 7, installed and tuned</h3></div>
+      <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M2.5 8.7a15.5 15.5 0 0 1 19 0"/><path d="M5.6 12.2a10.7 10.7 0 0 1 12.8 0"/><path d="M8.7 15.7a6 6 0 0 1 6.6 0"/><circle cx="12" cy="19.2" r="1.1"/></svg></div><h3>Whole-home Wi-Fi 7, installed and tuned</h3></div>
       <p>The box your internet company handed you was built to be cheap, not to cover your house. We install <b>UniFi Express 7</b>, a Wi-Fi 7 mesh system that blankets up to <b>5,250 sq ft</b> and uses the newest 6 GHz band, so video calls hold, streams stop buffering, and the back bedroom finally gets a real signal.</p>
       <p style="margin-top:10px">We size it to your floor plan, mount it properly, and tune it on site instead of dropping a box on a shelf and leaving. <b>You own the hardware. No router rental, no subscription, no data mining.</b> Add 5G backup so the house stays online when the cable line goes down, and we can manage and update it remotely, so nobody has to drive over to reboot a router again.</p>
       <p style="margin-top:12px;font-size:13px;color:#8895a3">Wi-Fi 7 · 6 GHz ready · Up to 5,250 sq ft · True mesh, no dead zones · You own the hardware · Optional 5G backup · Remote management available</p>
@@ -744,12 +727,12 @@
       <h2>One vendor. One platform. No surprise fees.</h2>
     </div>
     <div class="why-grid">
-      <div class="why-item"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div><h3>One platform, one login</h3><p>Cameras, doors, EV, phones: one vendor managing it all from a single web console, instead of a different company and bill for each.</p></div>
-      <div class="why-item"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>No monthly license fees</h3><p>You own the hardware and get <b>every feature from day one</b>: no per-camera or per-door subscriptions, no paywalls, no features held hostage.</p></div>
-      <div class="why-item"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21l2-6 8-8 4 4-8 8z"/><path d="M14 6l3-3 4 4-3 3z"/></svg></div><h3>Local install &amp; real support</h3><p>We show up, install it right, train your staff, and stay on call when you need us.</p></div>
-      <div class="why-item"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M3 20h18"/><path d="M9 20v-6h6v6"/></svg></div><h3>Enterprise-grade hardware</h3><p>Built on UniFi, the same gear trusted across thousands of properties, from a single building to global portfolios.</p></div>
-      <div class="why-item"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></div><h3>Your data, your control</h3><p>Footage lives on-site, on hardware you own. Never mined, never sold, never sitting in a stranger's cloud. It's your property's data, and it stays that way.</p></div>
-      <div class="why-item"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></div><h3>Run by operators, not salesmen</h3><p>Founded by an IT director with <b>14 years running multifamily operations</b>, with 2,200+ UniFi devices under daily management across 51 sites. We know the difference between a spec sheet and what actually survives residents, weather, and 2am maintenance calls.</p></div>
+      <div class="why-item"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></div><h3>One platform, one login</h3><p>Cameras, doors, EV, phones: one vendor managing it all from a single web console, instead of a different company and bill for each.</p></div>
+      <div class="why-item"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>No monthly license fees</h3><p>You own the hardware and get <b>every feature from day one</b>: no per-camera or per-door subscriptions, no paywalls, no features held hostage.</p></div>
+      <div class="why-item"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 21l2-6 8-8 4 4-8 8z"/><path d="M14 6l3-3 4 4-3 3z"/></svg></div><h3>Local install &amp; real support</h3><p>We show up, install it right, train your staff, and stay on call when you need us.</p></div>
+      <div class="why-item"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M3 20h18"/><path d="M9 20v-6h6v6"/></svg></div><h3>Enterprise-grade hardware</h3><p>Built on UniFi, the same gear trusted across thousands of properties, from a single building to global portfolios.</p></div>
+      <div class="why-item"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></div><h3>Your data, your control</h3><p>Footage lives on-site, on hardware you own. Never mined, never sold, never sitting in a stranger's cloud. It's your property's data, and it stays that way.</p></div>
+      <div class="why-item"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></div><h3>Run by operators, not salesmen</h3><p>Founded by an IT director with <b>14 years running multifamily operations</b>, with 2,200+ UniFi devices under daily management across 51 sites. We know the difference between a spec sheet and what actually survives residents, weather, and 2am maintenance calls.</p></div>
     </div>
   </div>
 </section>
@@ -882,7 +865,7 @@
       </div>
       <form class="cta-form" action="https://formsubmit.co/support@atlasvisionsystems.com" method="POST">
         <input type="hidden" name="_subject" value="New walkthrough request from atlasvisionsystems.com">
-        <input type="hidden" name="_captcha" value="true">
+        <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://www.atlasvisionsystems.com/?sent=1#contact">
         <input type="text" name="contact_ref" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -902,6 +885,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -930,7 +914,6 @@
     document.getElementById('contact').scrollIntoView();
   }
 
-  window.__avsFormStart = Date.now();
   // Primary path: submit to our own /api/contact (Resend).
   // If it fails for any reason, fall back to native FormSubmit POST.
   document.querySelector('.cta-form').addEventListener('submit', async function (e) {
@@ -941,7 +924,6 @@
     btn.textContent = 'Sending…';
     var data = Object.fromEntries(new FormData(form).entries());
     data.js_token = 'avs-human-2026';
-    data.elapsed_ms = Date.now() - (window.__avsFormStart || Date.now());
     try {
       var r = await fetch('/api/contact', {
         method: 'POST',
@@ -949,8 +931,7 @@
         body: JSON.stringify(data)
       });
       if (!r.ok) throw new Error('api failed');
-      var j = await r.json().catch(function(){ return {}; });
-      if (j.lead !== false) avsReportConversion();
+      avsReportConversion();
       form.style.display = 'none';
       var msg = document.getElementById('sent-msg');
       msg.style.display = 'block';
@@ -963,12 +944,12 @@
 </script>
 
 <script>document.querySelectorAll(".vid .lite").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-id");b.parentElement.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1" title="video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';});});</script>
-<div id="avs-cookie" hidden role="region" aria-label="Cookie notice">
+<div id="avs-cookie" hidden role="region" aria-live="polite" aria-label="Cookie notice">
   <div class="cc-in">
-    <p>We use Google Ads measurement and site analytics, including cookies, to see which ads bring people here. We never use it to show you ads. You can opt out any time. Read our <a href="/privacy.html">Privacy Policy</a>.</p>
+    <p>We use Google Ads measurement and site analytics to see which ads bring people here. <b>Nothing loads until you choose.</b> Read our <a href="/privacy.html">Privacy Policy</a>.</p>
     <div class="cc-btns">
-      <button type="button" class="cc-b cc-no" id="cc-no">Opt out</button>
-      <button type="button" class="cc-b cc-yes" id="cc-yes">OK</button>
+      <button type="button" class="cc-b cc-no" id="cc-no">Decline</button>
+      <button type="button" class="cc-b cc-yes" id="cc-yes">Accept</button>
     </div>
   </div>
 </div>
@@ -976,7 +957,7 @@
 (function(){
   var el=document.getElementById('avs-cookie'); if(!el||!window.avsConsent){return}
   if(!window.avsConsent.get()){el.hidden=false;}
-  function choose(v){window.avsConsent.set(v);el.hidden=true;if(v==='granted'){window.avsLoadTracking();}else if(window.gtag){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',analytics_storage:'denied'});}}
+  function choose(v){window.avsConsent.set(v);el.hidden=true;if(v==='granted'){window.avsLoadTracking();}}
   document.getElementById('cc-yes').addEventListener('click',function(){choose('granted')});
   document.getElementById('cc-no').addEventListener('click',function(){choose('denied')});
   var links=document.querySelectorAll('.cc-reopen');

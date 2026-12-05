@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Ads tag with Consent Mode v2. US visitors: measurement is on by default and anyone can opt out from the notice or "Cookie settings" (choice is remembered). EEA/UK/Swiss visitors stay opt-in: storage is denied until they click OK. Ad personalization is always off. -->
+<!-- Consent-gated tracking. No third-party script or pixel loads until the visitor accepts. -->
 <script>
 (function(){
   var KEY='avs-consent';
@@ -9,46 +9,22 @@
     get:function(){try{return localStorage.getItem(KEY)}catch(e){return null}},
     set:function(v){try{localStorage.setItem(KEY,v)}catch(e){}}
   };
-  var choice=window.avsConsent.get();
-  var off=choice==='denied';
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){dataLayer.push(arguments)};
-  gtag('consent','default',{
-    ad_storage:'denied',
-    ad_user_data:'denied',
-    ad_personalization:'denied',
-    analytics_storage:'denied',
-    region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']
-  });
-  gtag('consent','default',{
-    ad_storage:off?'denied':'granted',
-    ad_user_data:off?'denied':'granted',
-    ad_personalization:'denied',
-    analytics_storage:off?'denied':'granted'
-  });
-  gtag('set','ads_data_redaction',true);
-  gtag('js',new Date());
-  gtag('config','AW-18338740135');
-  var g=document.createElement('script');
-  g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=AW-18338740135';
-  document.head.appendChild(g);
-  // Phone click conversion: any tap on a tel: link
-  document.addEventListener('click',function(e){
-    var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
-    if(a){gtag('event','conversion',{'send_to':'AW-18338740135/muQmCJPBrcMdEKfvy6hE','value':1.0,'currency':'USD'});}
-  },true);
   window.avsLoadTracking=function(){
-    if(window.avsConsent.get()==='granted'){
-      gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',analytics_storage:'granted'});
-    }
     if(window.__avsTracking){return} window.__avsTracking=true;
+    var g=document.createElement('script');
+    g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=AW-18338740135';
+    document.head.appendChild(g);
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());
+    gtag('config','AW-18338740135');
     var v=document.createElement('script');
     v.defer=true; v.src='/_vercel/insights/script.js';
     document.head.appendChild(v);
     var t=document.querySelectorAll('.lite[data-thumb]');
     for(var i=0;i<t.length;i++){t[i].style.backgroundImage='url('+t[i].getAttribute('data-thumb')+')';}
   };
-  if(!off){
+  if(window.avsConsent.get()==='granted'){
     if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',window.avsLoadTracking);}
     else{window.avsLoadTracking();}
   }
@@ -349,8 +325,14 @@
  ]
 }
 </script>
+<style>
+.skip-link{position:absolute;left:-9999px;top:0;z-index:10000;background:#fff;color:#15375e;
+font-weight:800;padding:12px 20px;border:2px solid #1659a8;border-radius:0 0 8px 0;text-decoration:none}
+.skip-link:focus{left:0}
+</style>
 </head>
 <body id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <header>
   <div class="nav">
@@ -365,6 +347,7 @@
     </nav>
   </div>
 </header>
+<main id="main">
 
 <!-- HERO -->
 <section class="soft">
@@ -387,19 +370,19 @@
     </div>
     <div class="who-grid">
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>Pool gates &amp; amenity access</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>Pool gates &amp; amenity access</h3></div>
         <p>Gates lock and unlock themselves on schedule. Residents get in with a phone or fob, and after-hours fence hoppers get a recorded warning from a talk-down speaker instead of a security callout.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="10" rx="2"/><path d="M15 9l5-2.5v11L15 15"/></svg></div><h3>Cameras where the problems are</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="10" rx="2"/><path d="M15 9l5-2.5v11L15 15"/></svg></div><h3>Cameras where the problems are</h3></div>
         <p>Package rooms, dumpsters, parking lots, leasing office, and amenity spaces, with AI detection and license plate capture that works at night. Footage stays on your system, viewable from anywhere.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M9 16h6"/></svg></div><h3>Entrances &amp; intercoms</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M9 16h6"/></svg></div><h3>Entrances &amp; intercoms</h3></div>
         <p>Secured building entrances with video intercoms, so your office can see and buzz in visitors and vendors remotely. Every entry is logged, every interaction recorded.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 6V2M12 22v-4M6 12H2M22 12h-4M7 7L4 4M20 20l-3-3M7 17l-3 3M20 4l-3 3"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Sensors, WiFi &amp; more</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6V2M12 22v-4M6 12H2M22 12h-4M7 7L4 4M20 20l-3-3M7 17l-3 3M20 4l-3 3"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Sensors, WiFi &amp; more</h3></div>
         <p>Leak sensors before the ceiling comes down, vape detection in amenity spaces, EV charging residents pay for themselves, and property-wide WiFi and low-cost phones on the same platform.</p>
       </div>
     </div>
@@ -414,7 +397,7 @@
       <h2>After-hours pool problems, solved for a regional operator.</h2>
     </div>
     <div class="who-card" style="max-width:860px">
-      <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 15c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M2 19c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M7 12V5.5A2.5 2.5 0 0 1 9.5 3h0A2.5 2.5 0 0 1 12 5.5V12"/><path d="M7 8h5"/></svg></div><h3>Nearly two years without an after-hours pool incident</h3></div>
+      <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M2 15c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M2 19c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M7 12V5.5A2.5 2.5 0 0 1 9.5 3h0A2.5 2.5 0 0 1 12 5.5V12"/><path d="M7 8h5"/></svg></div><h3>Nearly two years without an after-hours pool incident</h3></div>
       <p>Maintenance was driving out every night to chain the pool gates, and security still got called when people hopped the fence after hours. We put the gates on UniFi Access with an automatic lock and unlock schedule, then added AI cameras watching the water and a loudspeaker that warns off after-hours swimmers automatically. No guard visit needed.</p>
       <p style="margin-top:10px"><b>The setup has since been rolled out to 7 pools across the portfolio.</b> No nightly lock-up runs, no security callouts, no keys to chase.</p>
       <p style="margin-top:12px;font-size:13px;color:#8895a3">UniFi Access &middot; AI cameras &middot; Talk-down speaker &middot; Scheduled locking &middot; Kansas City metro</p>
@@ -437,19 +420,19 @@
     </div>
     <div class="who-grid">
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></div><h3>Run by property operators</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></div><h3>Run by property operators</h3></div>
         <p>Atlas is run by people who manage multifamily buildings for a living. We install what we would put on our own properties, and we know what a turn budget looks like.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 7H9.5a2.5 2.5 0 000 5h5a2.5 2.5 0 010 5H6"/></svg></div><h3>No monthly subscriptions</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2v20M17 7H9.5a2.5 2.5 0 000 5h5a2.5 2.5 0 010 5H6"/></svg></div><h3>No monthly subscriptions</h3></div>
         <p>You own the hardware and the footage. No per-camera cloud fees, no license renewals, no line item that grows every budget season.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M8 11h2M8 15h2M14 7h2M14 11h2M14 15h2"/></svg></div><h3>One platform, whole portfolio</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M8 11h2M8 15h2M14 7h2M14 11h2M14 15h2"/></svg></div><h3>One platform, whole portfolio</h3></div>
         <p>Cameras, access, sensors, WiFi, and phones on one dashboard, standardized across every property you own or manage. Your regional can check any site from a phone.</p>
       </div>
       <div class="who-card">
-        <div class="wt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 6V2M12 22v-4M6 12H2M22 12h-4M7 7L4 4M20 20l-3-3M7 17l-3 3M20 4l-3 3"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Alerts go to your people</h3></div>
+        <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6V2M12 22v-4M6 12H2M22 12h-4M7 7L4 4M20 20l-3-3M7 17l-3 3M20 4l-3 3"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Alerts go to your people</h3></div>
         <p>Motion, door, and sensor alerts hit your staff's phones in seconds: the courtesy officer, the manager, maintenance on call. Your team stays in control of the response.</p>
       </div>
     </div>
@@ -468,7 +451,7 @@
       </div>
       <form class="cta-form" action="https://formsubmit.co/support@atlasvisionsystems.com" method="POST">
         <input type="hidden" name="_subject" value="New walkthrough request from atlasvisionsystems.com">
-        <input type="hidden" name="_captcha" value="true">
+        <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://www.atlasvisionsystems.com/apartments.html?sent=1#contact">
         <input type="hidden" name="source" value="apartments-page">
@@ -489,6 +472,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -518,7 +502,6 @@
     document.getElementById('contact').scrollIntoView();
   }
 
-  window.__avsFormStart = Date.now();
   // Primary path: submit to our own /api/contact (Resend).
   // If it fails for any reason, fall back to native FormSubmit POST.
   document.querySelector('.cta-form').addEventListener('submit', async function (e) {
@@ -529,7 +512,6 @@
     btn.textContent = 'Sending…';
     var data = Object.fromEntries(new FormData(form).entries());
     data.js_token = 'avs-human-2026';
-    data.elapsed_ms = Date.now() - (window.__avsFormStart || Date.now());
     try {
       var r = await fetch('/api/contact', {
         method: 'POST',
@@ -537,8 +519,7 @@
         body: JSON.stringify(data)
       });
       if (!r.ok) throw new Error('api failed');
-      var j = await r.json().catch(function(){ return {}; });
-      if (j.lead !== false) avsReportConversion();
+      avsReportConversion();
       form.style.display = 'none';
       var msg = document.getElementById('sent-msg');
       msg.style.display = 'block';
@@ -550,12 +531,12 @@
   });
 </script>
 
-<div id="avs-cookie" hidden role="region" aria-label="Cookie notice">
+<div id="avs-cookie" hidden role="region" aria-live="polite" aria-label="Cookie notice">
   <div class="cc-in">
-    <p>We use Google Ads measurement and site analytics, including cookies, to see which ads bring people here. We never use it to show you ads. You can opt out any time. Read our <a href="/privacy.html">Privacy Policy</a>.</p>
+    <p>We use Google Ads measurement and site analytics to see which ads bring people here. <b>Nothing loads until you choose.</b> Read our <a href="/privacy.html">Privacy Policy</a>.</p>
     <div class="cc-btns">
-      <button type="button" class="cc-b cc-no" id="cc-no">Opt out</button>
-      <button type="button" class="cc-b cc-yes" id="cc-yes">OK</button>
+      <button type="button" class="cc-b cc-no" id="cc-no">Decline</button>
+      <button type="button" class="cc-b cc-yes" id="cc-yes">Accept</button>
     </div>
   </div>
 </div>
@@ -563,7 +544,7 @@
 (function(){
   var el=document.getElementById('avs-cookie'); if(!el||!window.avsConsent){return}
   if(!window.avsConsent.get()){el.hidden=false;}
-  function choose(v){window.avsConsent.set(v);el.hidden=true;if(v==='granted'){window.avsLoadTracking();}else if(window.gtag){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',analytics_storage:'denied'});}}
+  function choose(v){window.avsConsent.set(v);el.hidden=true;if(v==='granted'){window.avsLoadTracking();}}
   document.getElementById('cc-yes').addEventListener('click',function(){choose('granted')});
   document.getElementById('cc-no').addEventListener('click',function(){choose('denied')});
   var links=document.querySelectorAll('.cc-reopen');
