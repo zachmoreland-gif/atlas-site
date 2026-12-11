@@ -53,7 +53,7 @@ function tooMany(key, max) {
 // Spam scoring. Likely spam is still emailed (subject tagged) so a real lead is
 // never lost, but it gets no auto-reply and the page does not report it to
 // Google Ads as a conversion, which keeps bidding data clean.
-const SPAM_PHONES = ['7162140133']; // repeat "New York Savings" bot
+const SPAM_PHONES = ['7162140133', '6076006692']; // repeat "family office" bot (New York Savings / Scituate Capital)
 const SPAM_EMAIL_RE = /(@team\.[a-z0-9-]+\.co$|@zenvobird\.com$|@hiberchat\.com$)/i;
 const PITCH_RE = /\b(seo|backlinks?|search rankings?|web ?design|website (design|redesign)|marketing (services|agency)|digital marketing|lead generation|more leads|funding|business loans?|line of credit|working capital|savings program|merchant (services|processing)|crypto|ai[- ]powered|chat ?bot|what if you could|guest post|virtual assistants?|outsourc\w*|appointment setting|book more (calls|meetings)|family office|unsubscribe|free trial|try it free|special offer)\b/i;
 const URL_RE = /(https?:\/\/|www\.)/i;
@@ -69,7 +69,9 @@ function spamScore({ email, phone, property, message, elapsed_ms }) {
   if (URL_RE.test(String(message || ''))) { score += 1; reasons.push('link in message'); }
   const ms = Number(elapsed_ms);
   if (Number.isFinite(ms) && ms >= 0 && ms < 3000) { score += 2; reasons.push('form filled in under 3s'); }
-  return { spam: score >= 2, score, reasons };
+  // block: certain enough to drop silently (never emailed). Score 5+ needs a
+  // known spam sender or phone plus pitch wording, so real leads cannot reach it.
+  return { spam: score >= 2, block: score >= 5, score, reasons };
 }
 
 export default async function handler(req, res) {
@@ -106,6 +108,10 @@ export default async function handler(req, res) {
   }
 
   const verdict = spamScore({ email, phone, property, message, elapsed_ms });
+  if (verdict.block) {
+    console.log('Blocked spam:', verdict.score, verdict.reasons.join(', '));
+    return res.status(200).json({ ok: true, lead: false });
+  }
   if (verdict.spam) console.log('Likely spam:', verdict.score, verdict.reasons.join(', '));
 
   // Lead notification to Atlas
