@@ -60,3 +60,42 @@ can run more than one console, but confirm before anyone asks.
   re-pull Site Manager counts each quarter.
 - Keep screenshots. If a competitor complains to Google Ads about advertising
   claims, substantiation is what gets asked for.
+
+## Cost comparison page (cost.html, homepage band, unifi-cost-comparison.pdf)
+
+Added 2026-12-14. The page compares UniFi with "other brands" and does not name any
+competitor. Every figure is labeled as an example, not a quote. Re-check all prices
+each quarter and update the page, the homepage band and the PDF together.
+
+**Example property:** 16 cameras, 4 doors, 1 video intercom. Equipment and licenses
+only, before sales tax and installation.
+
+| Figure | Value | Source | Checked |
+|---|---|---|---|
+| UniFi G6 Dome | $327 ($279 + surcharge) | store.ui.com | 2026-12-14 |
+| UNVR G2 | $770 ($699 + surcharge) | store.ui.com | 2026-12-14 |
+| Hard drives, four | $1,400 | **Estimate, not a quoted price** | 2026-12-14 |
+| Pro Max 24 PoE switch | $880 ($799 + surcharge) | store.ui.com | 2026-12-14 |
+| Door Hub | $219 ($199 + surcharge) | store.ui.com | 2026-12-14 |
+| G3 Reader | $139 | store.ui.com | 2026-12-14 |
+| G3 Intercom | $527 ($479 + surcharge) | store.ui.com | 2026-12-14 |
+| Other brand: indoor dome camera | $1,199 | Verkada pricing page (CD43) | 2026-12-14 |
+| Other brand: 4-door controller | $1,999 | Verkada pricing page (AC42) | 2026-12-14 |
+| Other brand: door reader | $349 | Verkada pricing page (AD34) | 2026-12-14 |
+| Other brand: video intercom | $1,599 | Verkada 2023 launch post (TD52, since discontinued) | 2026-12-14 |
+| Other brand: yearly license | $249 per camera, door, intercom | Third-party 2026 pricing guides. **Not from the vendor's own price sheet** | 2026-12-14 |
+
+**Totals:** UniFi $10,241. Other brands $25,058 plus $5,229 a year. Ten-year
+difference $67,107.
+
+**Weak points to fix first**
+
+- The $249 license rate comes from third-party guides. Get the vendor's own Pricing
+  and Ordering document and save a copy here.
+- The intercom price is for a discontinued model. Current models list higher, so the
+  figure is conservative, but replace it with a current list price.
+- The hard drive figure is an estimate. Replace it with a real invoice price.
+- The same $880 switch is assumed on both sides.
+- Save dated screenshots of every source page next to this file.
+- Sound alerts (glass break, smoke alarm) and plate reading depend on camera model.
+  The page says so. Confirm on the models Atlas quotes.
