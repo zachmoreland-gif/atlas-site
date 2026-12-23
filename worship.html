@@ -101,6 +101,25 @@
   .nav-links a.tel{color:var(--navy);font-weight:700;white-space:nowrap}
   @media(max-width:860px){.nav-links a:not(.btn):not(.tel){display:none}}
   @media(max-width:560px){.nav img.logo{height:30px}.nav-links{gap:12px}.nav-links a.tel{font-size:13px}.nav .btn{padding:8px 12px;font-size:13px;white-space:nowrap}}
+  /* PHONE MENU */
+  .menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:#fff;border:1px solid var(--line);border-radius:9px;color:var(--navy);cursor:pointer;flex:none}
+  .menu-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+  .menu-btn .x{display:none}
+  .menu-btn[aria-expanded="true"] .x{display:block}
+  .menu-btn[aria-expanded="true"] .bars{display:none}
+  .menu-panel{display:none}
+  @media(max-width:860px){
+    .menu-btn{display:inline-flex}
+    .nav{gap:12px}
+    .nav-links{margin-left:auto}
+    .menu-panel.open{display:block;border-top:1px solid var(--line);background:#fff;padding:6px 24px 14px;max-height:calc(100vh - 70px);overflow-y:auto}
+    .menu-panel a{display:block;padding:13px 2px;font-size:17px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--line)}
+    .menu-panel a:last-child{border-bottom:0}
+  }
+  @media(max-width:560px){.nav{padding-left:14px;padding-right:14px;gap:8px}.nav-links{gap:8px}
+    .nav-links a.tel{font-size:0;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:9px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315375e' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") center/20px no-repeat}}
+  @media(max-width:400px){.nav{gap:6px}.nav-links{gap:6px}.nav .btn{padding:8px 10px;font-size:12.5px}}
+  @media(max-width:360px){.nav-links a.tel{display:none}}
 
   /* HERO */
   .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#f2f6fb 0%,#e2eaf4 100%);padding:0}
@@ -370,8 +389,31 @@ font-weight:800;padding:12px 20px;border:2px solid #1659a8;border-radius:0 0 8px
       <a class="tel" href="tel:+19132696797">(913) 269-6797</a>
       <a class="btn" href="#contact">Get a walkthrough</a>
     </nav>
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-panel">
+      <svg class="bars" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
+  <nav class="menu-panel" id="menu-panel" aria-label="Phone menu">
+    <a href="/#solutions">Solutions</a>
+    <a href="/#who">Who we serve</a>
+    <a href="/#why">Why Atlas</a>
+    <a href="/cost.html">Pricing</a>
+    <a href="/#support">Support</a>
+    <a href="/#faq">FAQ</a>
+    <a href="tel:+19132696797">Call (913) 269-6797</a>
+  </nav>
 </header>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'),p=document.getElementById('menu-panel');
+  if(!b||!p)return;
+  function set(o){p.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+  b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true');});
+  p.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('open')){set(false);b.focus();}});
+})();
+</script>
 <main id="main">
 
 <!-- HERO -->

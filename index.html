@@ -101,6 +101,25 @@
   .nav-links a.tel{color:var(--navy);font-weight:700;white-space:nowrap}
   @media(max-width:860px){.nav-links a:not(.btn):not(.tel){display:none}}
   @media(max-width:560px){.nav img.logo{height:30px}.nav-links{gap:12px}.nav-links a.tel{font-size:13px}.nav .btn{padding:8px 12px;font-size:13px;white-space:nowrap}}
+  /* PHONE MENU */
+  .menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:#fff;border:1px solid var(--line);border-radius:9px;color:var(--navy);cursor:pointer;flex:none}
+  .menu-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+  .menu-btn .x{display:none}
+  .menu-btn[aria-expanded="true"] .x{display:block}
+  .menu-btn[aria-expanded="true"] .bars{display:none}
+  .menu-panel{display:none}
+  @media(max-width:860px){
+    .menu-btn{display:inline-flex}
+    .nav{gap:12px}
+    .nav-links{margin-left:auto}
+    .menu-panel.open{display:block;border-top:1px solid var(--line);background:#fff;padding:6px 24px 14px;max-height:calc(100vh - 70px);overflow-y:auto}
+    .menu-panel a{display:block;padding:13px 2px;font-size:17px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--line)}
+    .menu-panel a:last-child{border-bottom:0}
+  }
+  @media(max-width:560px){.nav{padding-left:14px;padding-right:14px;gap:8px}.nav-links{gap:8px}
+    .nav-links a.tel{font-size:0;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:9px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315375e' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") center/20px no-repeat}}
+  @media(max-width:400px){.nav{gap:6px}.nav-links{gap:6px}.nav .btn{padding:8px 10px;font-size:12.5px}}
+  @media(max-width:360px){.nav-links a.tel{display:none}}
 
   /* HERO */
   .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#f2f6fb 0%,#e2eaf4 100%);padding:0}
@@ -467,8 +486,31 @@ font-weight:800;padding:12px 20px;border:2px solid #1659a8;border-radius:0 0 8px
       <a class="tel" href="tel:+19132696797">(913) 269-6797</a>
       <a class="btn" href="#contact">Get a walkthrough</a>
     </nav>
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-panel">
+      <svg class="bars" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
+  <nav class="menu-panel" id="menu-panel" aria-label="Phone menu">
+    <a href="#solutions">Solutions</a>
+    <a href="#who">Who we serve</a>
+    <a href="#why">Why Atlas</a>
+    <a href="/cost.html">Pricing</a>
+    <a href="#support">Support</a>
+    <a href="#faq">FAQ</a>
+    <a href="tel:+19132696797">Call (913) 269-6797</a>
+  </nav>
 </header>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'),p=document.getElementById('menu-panel');
+  if(!b||!p)return;
+  function set(o){p.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+  b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true');});
+  p.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('open')){set(false);b.focus();}});
+})();
+</script>
 <main id="main">
 
 <a id="top"></a>
@@ -643,7 +685,7 @@ font-weight:800;padding:12px 20px;border:2px solid #1659a8;border-radius:0 0 8px
       <h2>Every device, working together.</h2>
       <p>Cameras, door access, WiFi, EV charging, phones, and sensors, all on one UniFi platform, managed from a single place.</p>
     </div>
-    <img class="showcase" src="overview.webp" alt="A connected property powered by UniFi" loading="lazy">
+    <img class="showcase" src="overview.webp" width="1350" height="838" style="height:auto" alt="A connected property powered by UniFi" loading="lazy">
   </div>
 </section>
 
@@ -683,19 +725,19 @@ font-weight:800;padding:12px 20px;border:2px solid #1659a8;border-radius:0 0 8px
       <h2>Real projects. Real results.</h2>
     </div>
     <div class="who-card" style="max-width:860px;margin-bottom:18px">
-      <img src="worship-install.webp" alt="UniFi cameras, door hubs, readers, and switches staged for a place-of-worship installation" loading="lazy" style="width:100%;border-radius:10px;margin-bottom:16px;display:block">
+      <img src="worship-install.webp" width="1400" height="1867" alt="UniFi cameras, door hubs, readers, and switches staged for a place-of-worship installation" loading="lazy" style="width:100%;height:auto;border-radius:10px;margin-bottom:16px;display:block">
       <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11"/><path d="M9.5 21v-5a2.5 2.5 0 015 0v5"/><path d="M12 4V1.5"/></svg></div><h3>35 cameras. 10 doors. One platform for a 60,000 sq ft place of worship</h3></div>
       <p>A Kansas City-area congregation with a school on campus replaced its aging access-control and camera systems with a single UniFi platform: 35 G6 cameras including PTZ coverage for parking, 10 access-controlled doors, intercom visitor screening at the public entrances, PIN entry so school parents get in without a card or app, and lockdown-capable door control, all managed from one dashboard. Pictured above: every camera, hub, reader, and switch staged for install day.</p>
       <p style="margin-top:10px"><b>They needed eyes on the property fast. We worked through the weekend and had all 35 cameras up and recording in 48 hours, ready for Monday morning.</b> The door retrofit followed over the next few days.</p>
       <p style="margin-top:12px;font-size:13px;color:#8895a3">35 cameras · 10 doors · G6 + PTZ · Intercom screening · School PIN access · Lockdown-ready · UniFi Protect + Access</p>
     </div>
     <div class="who-card" style="max-width:860px;margin-bottom:18px">
-      <img src="gas-dumpster.webp" alt="Night view from a 4K UniFi camera covering a convenience store dumpster enclosure" loading="lazy" style="width:100%;border-radius:10px;margin-bottom:16px;display:block">
+      <img src="gas-dumpster.webp" width="1200" height="446" alt="Night view from a 4K UniFi camera covering a convenience store dumpster enclosure" loading="lazy" style="width:100%;height:auto;border-radius:10px;margin-bottom:16px;display:block">
       <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 9l1.6-5h14.8L21 9"/><path d="M4.5 9v11h15V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></div><h3>31 cameras down to 25, with 165 days of recording, at a Kansas City gas station</h3></div>
       <p>The store was running 31 low-resolution cameras at 1 to 1.7 Mbps, too low to make out a face or a plate. The old system compensated for bad image quality by adding more cameras: three covered the counter from nearly the same angle, and the aisle views overlapped heavily. We replaced it with 25 UniFi cameras, mostly 4K, including an AI Multi Sensor dual-lens unit over the checkout. Higher resolution means each camera covers more ground with usable detail, so the redundant views came out without losing an inch of coverage. Fewer cameras to maintain, clearer video everywhere.</p>
       <p style="margin-top:10px">The new recorder holds about <b>165 days of footage</b>, more than five months, against the 30 days most systems keep. When a dispute or an insurance claim surfaces weeks later, the video is still there. Built-in AI search finds it fast: search by description like "red shirt" or "white pickup", or by photo, and follow one person across every camera. A drive-off that used to take hours to track down takes minutes.</p>
       <p style="margin-top:10px"><b>Outsiders were dumping trash in the store's dumpster and running up overage charges. We put a camera on it paired with an AI talk-down horn, so anyone walking up gets a loud warning before the lid opens.</b> Most leave. Anyone who doesn't is on 4K video. A cooler temperature sensor rounds it out: if the cooler starts warming, the owner gets a phone alert in time to save the inventory.</p>
-      <figure style="margin:14px 0 0"><img src="gas-cooler-temp.webp" alt="24 hours of cooler temperature readings holding between 34 and 36 degrees Fahrenheit, with regular defrost cycles" loading="lazy" style="width:100%;border-radius:10px;display:block;border:1px solid var(--line)"><figcaption style="margin-top:8px;font-size:13px;color:#8895a3">Twenty-four hours in the cooler. The steady band sits between 34 and 36&deg;F; the taller peaks are normal defrost cycles. Anything that climbs and stays there triggers a phone alert.</figcaption></figure>
+      <figure style="margin:14px 0 0"><img src="gas-cooler-temp.webp" width="1200" height="286" alt="24 hours of cooler temperature readings holding between 34 and 36 degrees Fahrenheit, with regular defrost cycles" loading="lazy" style="width:100%;height:auto;border-radius:10px;display:block;border:1px solid var(--line)"><figcaption style="margin-top:8px;font-size:13px;color:#8895a3">Twenty-four hours in the cooler. The steady band sits between 34 and 36&deg;F; the taller peaks are normal defrost cycles. Anything that climbs and stays there triggers a phone alert.</figcaption></figure>
       <p style="margin-top:10px">We reused the existing cabling, so there was no new wiring and the store never closed. Every cable was tested and labeled at both ends, and we cleaned up the wiring at the recorder and at every location we touched.</p>
       <p style="margin-top:12px;font-size:13px;color:#8895a3">25 cameras · 4K + AI Multi Sensor · NVR G2 Pro, 48 TB · 165 days retention · AI talk-down horn · Cooler temp sensor · 3 live-view displays · Existing cable reused · No monthly fees</p>
     </div>
@@ -706,7 +748,7 @@ font-weight:800;padding:12px 20px;border:2px solid #1659a8;border-radius:0 0 8px
       <p style="margin-top:12px;font-size:13px;color:#8895a3">UniFi Access · AI cameras · Talk-down speaker · Scheduled locking · Kansas City metro</p>
     </div>
     <div style="max-width:860px;margin-top:18px">
-      <video controls preload="metadata" aria-label="Night camera footage: a G6 PTZ camera tracks a vehicle and reads its license plate in darkness" style="width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:#000">
+      <video controls preload="metadata" width="1280" height="720" aria-label="Night camera footage: a G6 PTZ camera tracks a vehicle and reads its license plate in darkness" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;background:#000">
         <source src="/fe48ef30-c6f3-4ae9-9baf-5e6f02c78cc0.mp4" type="video/mp4">
         Your browser cannot play this video. It shows a UniFi G6 PTZ camera tracking a vehicle at night and capturing a readable license plate in near-total darkness.
       </video>
@@ -736,7 +778,7 @@ font-weight:800;padding:12px 20px;border:2px solid #1659a8;border-radius:0 0 8px
       <div class="hook"><div class="q">...and so much more.</div><div class="a">If it protects your home or your family, we can probably do it. Just ask.</div></div>
     </div>
     <div class="who-card" style="max-width:860px;margin:26px auto 0">
-      <img src="home-wifi7.webp" alt="UniFi Express 7 mesh Wi-Fi 7 system, three-pack, for whole-home coverage" loading="lazy" style="width:100%;border-radius:10px;margin-bottom:16px;display:block">
+      <img src="home-wifi7.webp" width="900" height="744" alt="UniFi Express 7 mesh Wi-Fi 7 system, three-pack, for whole-home coverage" loading="lazy" style="width:100%;height:auto;border-radius:10px;margin-bottom:16px;display:block">
       <div class="wt"><div class="ic"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M2.5 8.7a15.5 15.5 0 0 1 19 0"/><path d="M5.6 12.2a10.7 10.7 0 0 1 12.8 0"/><path d="M8.7 15.7a6 6 0 0 1 6.6 0"/><circle cx="12" cy="19.2" r="1.1"/></svg></div><h3>Whole-home Wi-Fi 7, installed and tuned</h3></div>
       <p>The box your internet company handed you was built to be cheap, not to cover your house. We install <b>UniFi Express 7</b>, a Wi-Fi 7 mesh system that blankets up to <b>5,250 sq ft</b> and uses the newest 6 GHz band, so video calls hold, streams stop buffering, and the back bedroom finally gets a real signal.</p>
       <p style="margin-top:10px">We size it to your floor plan, mount it properly, and tune it on site instead of dropping a box on a shelf and leaving. <b>You own the hardware. No router rental, no subscription, no data mining.</b> Add 5G backup so the house stays online when the cable line goes down, and we can manage and update it remotely, so nobody has to drive over to reboot a router again.</p>
